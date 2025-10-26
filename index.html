@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced To-Do Application</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <h2>My Day Web</h2>
+            <nav>
+                <button class="nav-btn active" data-target="my-day-content">
+                    My Day
+                </button>
+                <button class="nav-btn" data-target="planned-content">
+                    Planned
+                </button>
+                <button class="nav-btn" data-target="important-content">
+                    Important
+                </button>
+                <button class="nav-btn" data-target="all-tasks-content">
+                    All Tasks
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <section id="my-day-content" class="task-content active">
+                <h2>My Day </h2>
+                <div class="task-list">
+                    <div class="task-card">No tasks yet.</div>
+                </div>
+                <button class="add-task-btn">
+                    + Add Task
+                </button>
+            </section>
+
+            <section id="planned-content" class="task-content hidden">
+                <h2>Planned Tasks</h2>
+                <div class="task-list">
+                    <div class="task-card">Tasks scheduled for later will appear here.</div>
+                </div>
+                <button class="add-task-btn">
+                    + Add Task
+                </button>
+            </section>
+
+            <section id="important-content" class="task-content hidden">
+                <h2>Important Tasks</h2>
+                <div class="task-list">
+                    <div class="task-card">High priority tasks will appear here.</div>
+                </div>
+                <button class="add-task-btn">
+                    + Add Task
+                </button>
+            </section>
+
+             <section id="all-tasks-content" class="task-content hidden">
+                <h2>All Tasks</h2>
+                <div class="task-list">
+                    <div class="task-card">All tasks, regardless of category, will appear here.</div>
+                </div>
+                <button class="add-task-btn">
+                    + Add Task
+                </button>
+            </section>
+
+        </main>
+    </div>
+    
+    <dialog id="task-form-dialog">
+        <form id="task-form">
+            <h3>Add New Task</h3>
+
+            <div class="form-group">
+                <label for="task-name">Task Name:</label>
+                <input type="text" id="task-name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="task-description">Description:</label>
+                <textarea id="task-description"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="task-date">Due Date:</label>
+                <input type="date" id="task-date">
+            </div>
+
+            <div class="form-group">
+                <label for="task-tags">Tags:</label>
+                <input type="text" id="task-tags" placeholder="e.g., Work, Personal">
+            </div>
+
+            <div class="form-group">
+                <label for="task-priority">Priority:</label>
+                <select id="task-priority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="task-status">Status:</label>
+                <select id="task-status">
+                    <option value="to-do">To Do</option>
+                    <option value="done">Done</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="submit-task-btn">Add Task</button>
+                <button type="button" id="cancel-form-btn">Cancel</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="select.js"></script>
+</body>
+</html>
